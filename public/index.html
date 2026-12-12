@@ -6,10 +6,10 @@
 </head><body>
 <div class="wrap"><h1>NexusRig</h1><p>Alege piesele și vezi pe loc prețul, consumul și compatibilitatea. Sau pornește de la o configurație gata făcută.</p>
 <div class="presets" id="presets"></div>
-<main><div><section id="chat"><h2>Asistent AI</h2><p>Spune bugetul și la ce folosești PC-ul.</p><div id="log" aria-live="polite"></div><div class="ask"><input id="q" maxlength="500" placeholder="Ex: PC de gaming 1440p, 7000 lei"><button id="send">Întreabă</button></div></section><div id="list"></div></div>
+<main><div><section id="chat"><h2>Asistent AI</h2><p>Cere o configurație, o modificare sau o analiză.</p><div class="presets" id="chips"></div><div id="log" aria-live="polite"></div><div class="ask"><input id="q" maxlength="500" placeholder="Ex: PC de gaming 1440p, 7000 lei"><button id="send">Întreabă</button></div></section><div id="list"></div></div>
 <aside><div class="case" id="case"></div><dl id="sum"></dl>
 <div id="power"></div><meter id="meter" min="0" max="1100" aria-label="Consum recomandat"></meter>
-<div id="status" role="status"></div><label class="row">Buget (lei) <input id="budget" type="number" min="1000" step="100" value="7500"></label><meter id="bm" min="0" max="7500" aria-label="Buget folosit"></meter><div id="left"></div><div class="total" id="total"></div>
-<div class="row">Rezoluție <select id="res"><option value="1">1080p</option><option value="0.72" selected>1440p</option><option value="0.43">4K</option></select></div><p id="bottle"></p><dl id="fps"></dl><div class="act"><button id="copy">Copiază lista</button><button id="reset">Resetează</button></div></aside></main></div>
+<div id="status" role="status"></div><ul id="alerts"></ul><label class="row">Buget (lei) <input id="budget" type="number" min="1000" step="100" value="7500"></label><meter id="bm" min="0" max="7500" aria-label="Buget folosit"></meter><div id="left"></div><div class="total" id="total"></div>
+<div class="row">Rezoluție <span id="res"></span></div><div id="scores"></div><p id="bottle"></p><dl id="fps"></dl><div class="act"><button id="save">Salvează</button><button id="load">Încarcă</button></div><div class="act"><button id="copy">Copiază lista</button><button id="reset">Resetează</button></div></aside></main></div>
 <script type="module" src="app.js"></script>
 </body></html>

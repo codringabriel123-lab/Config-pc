@@ -16,17 +16,27 @@ const more=(c,l)=>rows[c].push(...l);
 more("cpu",[["i3121","Core i3-12100F",420,{...i17,tdp:89}],["r59","Ryzen 9 5900X",1350,{...am4,tdp:105}],["r75f","Ryzen 5 7500F",750,{...am5,tdp:65}],["r97","Ryzen 7 9700X",1600,{...am5,tdp:65}],["u5","Core Ultra 5 245K",1300,{...i18,tdp:159}],["u9","Core Ultra 9 285K",3100,{...i18,tdp:250}]]);
 more("gpu",[["6600","RX 6600 8 GB",950,{tdp:132}],["5060","RTX 5060 8 GB",1800,{tdp:145}],["5060ti","RTX 5060 Ti 16 GB",2400,{tdp:180}],["9060","RX 9060 XT 16 GB",2000,{tdp:160}],["9070n","RX 9070 16 GB",3000,{tdp:220}]]);
 more("mb",[["a520","A520M (mATX)",300,{...am4,ram:"DDR4",ff:"mATX"}],["a620","A620M (mATX)",450,{...am5,ram:"DDR5",ff:"mATX"}],["b850","B850 (ATX)",1100,{...am5,ram:"DDR5",ff:"ATX"}],["b860","B860M (mATX)",800,{...i18,ram:"DDR5",ff:"mATX"}]]);
+more("cpu",[["r53","Ryzen 3 4100",300,{...am4,tdp:65}],["r56x","Ryzen 5 5600X",620,{...am4,tdp:65}],["r78x","Ryzen 7 5800X3D",1500,{...am4,tdp:105}],["i5144","Core i5-14400F",890,{...i17,tdp:148}],["i9","Core i9-14900K",2790,{...i17,tdp:253}],["r99x3d","Ryzen 9 9950X3D",3900,{...am5,tdp:170}]]);
+more("gpu",[["3050","RTX 3050 6 GB",850,{tdp:70}],["7700","RX 7700 XT 12 GB",2150,{tdp:245}],["gre","RX 7900 GRE 16 GB",2950,{tdp:260}],["xtx","RX 7900 XTX 24 GB",4900,{tdp:355}]]);
+more("ram",[["d48","8 GB DDR4-3200",110,{ram:"DDR4"}],["d464","64 GB DDR4-3600",850,{ram:"DDR4"}],["d596","96 GB DDR5-6400",1700,{ram:"DDR5"}]]);
+more("ssd",[["s05","NVMe 500 GB",200],["g5","NVMe Gen5 2 TB",1100],["hdd","HDD 4 TB",450]]);
+more("psu",[["750","750 W Gold",490,{watt:750}],["1600","1600 W Titanium",2300,{watt:1600}]]);
+more("cooler",[["stock","Cooler basic 92 mm",60,{cool:95}],["aio280","AIO 280 mm",600,{cool:280}],["aio420","AIO 420 mm",950,{cool:360}]]);
+more("case",[["cb","Carcasă Basic mATX",180,{fits:["mATX"]}],["cpan","Panoramică ARGB",520,{fits:["ATX","mATX"]}],["cfull","Full Tower Pro",740,{fits:["ATX","mATX"]}]]);
 export const PARTS=Object.entries(rows).flatMap(([cat,l])=>l.map(([id,name,price,x])=>({id,cat,name,price,...x})));
 export function check(ids){
  const s={}; for(const id of ids){const x=PARTS.find(p=>p.id===id);if(x)s[x.cat]=x}
- const e=[],{cpu,cooler,mb,ram,gpu,psu}=s,box=s.case;
- if(cpu&&mb&&cpu.socket!==mb.socket)e.push(`Procesorul cere socket ${cpu.socket}, placa are ${mb.socket}.`);
- if(ram&&mb&&ram.ram!==mb.ram)e.push(`Placa de bază acceptă doar ${mb.ram}.`);
- if(box&&mb&&!box.fits.includes(mb.ff))e.push(`Placa ${mb.ff} nu încape în carcasă.`);
- if(cpu&&cooler&&cooler.cool<cpu.tdp)e.push("Coolerul este prea slab pentru procesor.");
+ const {cpu,cooler,mb,ram,gpu,psu}=s,box=s.case,alerts=[];
+ const add=(bad,msg,ok)=>alerts.push(bad?["error",msg]:["ok",ok]);
  const watts=(cpu?.tdp||0)+(gpu?.tdp||0)+100;
- if(psu&&psu.watt<Math.ceil(watts*1.3))e.push(`Sursa e mică: minim ${Math.ceil(watts*1.3)} W.`);
- return {sel:s,errors:e,watts,total:Object.values(s).reduce((a,p)=>a+p.price,0),complete:REQUIRED.every(k=>s[k])};
+ if(cpu&&mb)add(cpu.socket!==mb.socket,`Socket diferit: procesor ${cpu.socket}, placă ${mb.socket}.`,`Socket compatibil (${cpu.socket}).`);
+ if(ram&&mb)add(ram.ram!==mb.ram,`Placa de bază acceptă doar ${mb.ram}.`,`Memorie ${ram.ram} compatibilă.`);
+ if(box&&mb)add(!box.fits.includes(mb.ff),`Placa ${mb.ff} nu încape în carcasă.`,"Placa încape în carcasă.");
+ if(psu){add(psu.watt<watts,`Sursă insuficientă: consum estimat ${watts} W.`,`Sursă suficientă (${psu.watt} W).`);if(psu.watt>=watts&&psu.watt-watts<100)alerts.push(["warn","Rezerva sursei e sub 100 W."])}
+ if(cpu&&cooler&&(cooler.cool<cpu.tdp||cpu.tdp>=105&&cooler.cool<200))alerts.push(["warn",`Avertisment termic: ${cpu.name} are nevoie de un cooler mai bun.`]);
+ return {sel:s,alerts,errors:alerts.filter(a=>a[0]==="error").map(a=>a[1]),watts,total:Object.values(s).reduce((a,p)=>a+p.price,0),complete:REQUIRED.every(k=>s[k])};
 }
 export const SCORE={i3121:55,r55:60,r57:80,r59:74,r5:80,r75f:79,r9600:86,r97:88,r7:97,r98:100,r99:93,i3:60,i5:85,i7:91,u5:82,u7:87,u9:91,
 "6600":35,b580:45,"4060":47,"7600":45,"5060":55,"5060ti":60,"9060":62,"7800":68,"5070":72,"9070n":76,"9070":82,"5070ti":83,"5080":90,"5090":100};
+Object.assign(SCORE,{r53:42,r56x:68,r78x:86,i5144:76,i9:94,r99x3d:100,"3050":25,"7700":63,gre:75,xtx:88});
+export const PROD={r53:30,r55:52,r56x:58,r57:62,r78x:64,r59:82,r5:66,r75f:66,r9600:73,r97:82,r7:78,r98:86,r99:98,r99x3d:100,i3121:42,i3:46,i5144:70,i5:82,i7:93,i9:97,u5:83,u7:93,u9:99};
