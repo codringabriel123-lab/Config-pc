@@ -1,0 +1,19 @@
+:root{--bg:#e8eeeb;--ink:#10231f;--pcb:#0d4f40;--copper:#e09a4f;--card:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",sans-serif}
+h1,h2{font-family:"Chakra Petch",sans-serif;margin:0 0 .6rem}h2{font-size:1.2rem}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 1.5rem}
+main{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1.5rem;padding:0 1.5rem 2rem;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+label{display:block;margin-bottom:.6rem}
+select,input,button{font:inherit;padding:.5rem;border-radius:4px;border:1px solid #8aa39b}
+select,input{width:100%;margin-bottom:.5rem;background:var(--card);color:var(--ink)}
+button{background:var(--pcb);color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.board{background:var(--pcb);color:#fff;padding:1rem;border-radius:12px}
+.board button{background:var(--copper);color:var(--ink)}
+#slots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.slot{border:2px dashed #ffffff55;border-radius:6px;padding:.6rem;min-height:4.5rem}
+.slot.on{border:2px solid var(--copper);background:#ffffff14}
+.slot.gpu,.slot.mb{grid-column:1/-1}
+#errors{color:#ffd0c8}#secret{word-break:break-all}
+#list{padding:0;list-style:none}#list li{background:var(--card);padding:.6rem;margin-bottom:.5rem;border-radius:6px}
