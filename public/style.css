@@ -1,0 +1,37 @@
+:root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--ink:#111a2b;--mut:#5b667a;--line:#dbe0e9;--acc:#2450e6;--soft:#eaf0ff;--bad:#c0312b;--ok:#137a52;--case:#141c2e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1420;--card:#171f2e;--ink:#eef1f7;--mut:#9aa5ba;--line:#2a3447;--acc:#6f8cff;--soft:#1e2a4a;--bad:#ff8179;--ok:#52cf9b;--case:#070b13}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-stretch:125%;font-weight:800;line-height:1.1;margin:36px 0 8px}
+h2{font-size:1.05rem;margin:28px 0 10px;display:flex;justify-content:space-between;gap:12px}h2 small{font-weight:400;color:var(--mut)}
+p{margin:0 0 12px;color:var(--mut)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start;padding-bottom:48px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.opt{text-align:left;display:flex;flex-direction:column;gap:2px;padding:14px}
+.opt span{color:var(--mut);font-size:.85rem}.opt b{margin-top:6px;font-size:1.05rem}.opt em{color:var(--bad);font-style:normal;font-size:.8rem}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+aside{position:sticky;top:16px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.case{background:var(--case);border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#8d99b0;font-size:.8rem;text-align:center}
+.case div{border:1px dashed #ffffff33;border-radius:6px;padding:10px 4px}.case div.on{border:1px solid #7f9bff;background:#2450e655;color:#fff}
+.case .mb,.case .gpu,.case .psu{grid-column:1/-1}.case .cpu{padding:22px 4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.85rem;margin:16px 0}dt{color:var(--mut)}dd{margin:0;text-align:right}
+meter{width:100%;height:12px}
+#status{font-weight:600;margin:10px 0;color:var(--mut)}#status.ok{color:var(--ok)}#status.bad{color:var(--bad)}
+.total{font-size:2rem;font-weight:800;font-stretch:115%;margin:8px 0}
+.act{display:flex;gap:8px}.act button{flex:1}#copy{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{position:static}}
+details{border-bottom:1px solid var(--line);padding-bottom:12px}summary{cursor:pointer}summary h2{display:inline-flex;margin:16px 0 8px;gap:12px}
+#chat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+#log{max-height:320px;overflow:auto}#log div{white-space:pre-wrap;margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--bg)}#log div.me{background:var(--soft)}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+/* temă neon */
+:root{color-scheme:dark;--bg:#080b12;--card:#0f1523;--ink:#eef2f9;--mut:#94a3b8;--line:#1e293b;--acc:#22d3ee;--soft:#0c2a38;--case:#05080f;--bad:#fb7185;--ok:#34d399}
+body{background:var(--bg) radial-gradient(circle at 15% 0,#22d3ee14,transparent 40%) fixed}
+h1{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+#copy{color:#06121a;font-weight:700}.case div.on{border-color:#22d3ee;background:#22d3ee26}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.row input,.row select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;width:120px}
+aside{max-height:calc(100vh - 32px);overflow:auto}@media(max-width:860px){aside{max-height:none}}
