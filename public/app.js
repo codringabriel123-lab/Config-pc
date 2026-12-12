@@ -79,5 +79,17 @@ async function ask(text){
  }catch{wait.className="";wait.textContent="Asistentul nu răspunde acum. Încearcă din nou."}
  $("send").disabled=false;
 }
-for(const t of ["PC de gaming în buget","Analizează configurația","Fă-o mai ieftină","Ce upgrade merită?"]){const b=el("button",t);b.onclick=()=>ask(t);$("chips").append(b)}
+for(const t of ["PC de gaming în buget","PC-ul nu pornește","Ecran albastru în Windows","Se încălzește prea tare","Analizează configurația","Fă-o mai ieftină","Ce upgrade merită?"]){const b=el("button",t);b.onclick=()=>ask(t);$("chips").append(b)}
 $("send").onclick=()=>ask();$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
+
+// panoul de asistență
+const chat=$("chat"),fab=el("button","💬 Suport AI","fab"),close=el("button","✕","x"),veil=el("div","","veil");
+chat.prepend(close);document.body.append(veil,chat,fab);
+const toggle=o=>{chat.classList.toggle("open",o);veil.classList.toggle("open",o);chat.inert=!o;if(o)$("q").focus()};
+toggle(false);fab.onclick=()=>toggle(!chat.classList.contains("open"));close.onclick=veil.onclick=()=>toggle(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+// apariție la derulare și efect de clic
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}));
+const ICONS=["🧠","❄️","🔌","⚡","🎮","💾","🔋","🖥️"];
+document.querySelectorAll("#list details").forEach((d,i)=>{d.classList.add("reveal");d.querySelector("summary").dataset.icon=ICONS[i];io.observe(d)});
+addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const r=b.getBoundingClientRect(),d=el("span","","ripple");d.style.left=e.clientX-r.left+"px";d.style.top=e.clientY-r.top+"px";b.append(d);setTimeout(()=>d.remove(),500)});

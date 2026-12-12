@@ -4,12 +4,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<div class="wrap"><h1>NexusRig</h1><p>Alege piesele și vezi pe loc prețul, consumul și compatibilitatea. Sau pornește de la o configurație gata făcută.</p>
+<div class="wrap"><nav><a href="./" aria-current="page">Configurator</a><a href="fps.html">Calculator FPS</a></nav><h1>NexusRig</h1><p>Alege piesele și vezi pe loc prețul, consumul și compatibilitatea. Sau pornește de la o configurație gata făcută.</p>
 <div class="presets" id="presets"></div>
-<main><div><section id="chat"><h2>Asistent AI</h2><p>Cere o configurație, o modificare sau o analiză.</p><div class="presets" id="chips"></div><div id="log" aria-live="polite"></div><div class="ask"><input id="q" maxlength="500" placeholder="Ex: PC de gaming 1440p, 7000 lei"><button id="send">Întreabă</button></div></section><div id="list"></div></div>
+<main><div><section id="chat"><h2>NexusAI <small>PC și suport tehnic</small></h2><p>Întreabă despre piese, erori, drivere, internet sau orice altceva.</p><div class="presets" id="chips"></div><div id="log" aria-live="polite"></div><div class="ask"><input id="q" maxlength="500" placeholder="Scrie întrebarea ta…"><button id="send">Întreabă</button></div></section><div id="list"></div></div>
 <aside><div class="case" id="case"></div><dl id="sum"></dl>
 <div id="power"></div><meter id="meter" min="0" max="1100" aria-label="Consum recomandat"></meter>
-<div id="status" role="status"></div><ul id="alerts"></ul><label class="row">Buget (lei) <input id="budget" type="number" min="1000" step="100" value="7500"></label><meter id="bm" min="0" max="7500" aria-label="Buget folosit"></meter><div id="left"></div><div class="total" id="total"></div>
+<div id="status" role="status"></div><ul id="alerts"></ul><label class="row">Buget (lei) <input id="budget" type="number" min="1000" step="100" value="14000"></label><meter id="bm" min="0" max="14000" aria-label="Buget folosit"></meter><div id="left"></div><div class="total" id="total"></div>
 <div class="row">Rezoluție <span id="res"></span></div><div id="scores"></div><p id="bottle"></p><dl id="fps"></dl><div class="act"><button id="save">Salvează</button><button id="load">Încarcă</button></div><div class="act"><button id="copy">Copiază lista</button><button id="reset">Resetează</button></div></aside></main></div>
 <script type="module" src="app.js"></script>
 </body></html>
